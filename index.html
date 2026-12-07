@@ -27,7 +27,7 @@
   h1 span { color: var(--claude); }
   .sub { color: var(--ink2); font-size: 19px; max-width: 640px; margin: 0 auto 38px; }
   .cmd { display: inline-flex; align-items: center; gap: 12px; max-width: 100%; background: var(--card); border: 1px solid var(--edge); border-radius: 14px; padding: 8px 8px 8px 18px; font: 14px "Geist Mono", ui-monospace, monospace; color: var(--ink); }
-  .cmd code { white-space: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .cmd code { flex: 1; min-width: 0; white-space: nowrap; overflow-x: auto; scrollbar-width: none; cursor: text; user-select: all; }
   .cmd code::before { content: "$ "; color: var(--ink3); }
   .copy { flex: none; display: inline-flex; align-items: center; gap: 6px; border: 0; border-radius: 9px; background: var(--ink); color: #111; font: 600 13px Geist, sans-serif; padding: 9px 13px; cursor: pointer; }
   .copy svg { width: 15px; height: 15px; fill: currentColor; }
@@ -64,7 +64,7 @@
     <h1>Claude Code, in every folder.<br><span>On every account.</span></h1>
     <p class="sub">A Mac app for running Claude Code in many folders at once. Each session runs on the Claude account you choose, and they all stay signed in.</p>
     <div class="cmd"><code id="cmd">curl -fsSL https://github.com/hammad-510/kelp-releases/releases/latest/download/install.sh | sh</code>
-      <button class="copy" id="copy"><svg><use href="#copy"/></svg><span>Copy</span></button></div>
+      <button class="copy" id="copy-btn"><svg><use href="#copy"/></svg><span>Copy</span></button></div>
     <p class="hint">Paste it into Terminal. It installs Kelp in Applications and opens it; after that, Kelp keeps itself up to date.<br>For Apple silicon Macs. Or <a href="https://github.com/hammad-510/kelp-releases/releases/latest">download the .dmg</a> and choose Open Anyway in System Settings → Privacy &amp; Security.</p>
   </section>
 
@@ -80,13 +80,31 @@
   <footer><span>Kelp, by Autometa.</span><span class="sp"></span><a href="https://github.com/hammad-510/kelp-releases/releases">All releases</a></footer>
 </div>
 <script>
-  document.getElementById("copy").addEventListener("click", function () {
-    var b = this, t = document.getElementById("cmd").textContent;
-    navigator.clipboard.writeText(t).then(function () {
+  // Copy the command: the clipboard API where it's allowed, else a hidden
+  // text field and the old copy command, which works in every browser.
+  function copyText(t) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(t).catch(function () { return fallback(t); });
+    return fallback(t);
+  }
+  function fallback(t) {
+    var ta = document.createElement("textarea");
+    ta.value = t; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, t.length);
+    var ok = document.execCommand("copy"); document.body.removeChild(ta);
+    return ok ? Promise.resolve() : Promise.reject();
+  }
+  document.getElementById("copy-btn").addEventListener("click", function () {
+    var b = this, t = document.getElementById("cmd").textContent.trim();
+    copyText(t).then(function () {
       b.querySelector("span").textContent = "Copied";
       b.querySelector("use").setAttribute("href", "#check");
       setTimeout(function () { b.querySelector("span").textContent = "Copy"; b.querySelector("use").setAttribute("href", "#copy"); }, 1600);
-    });
+    }, function () { b.querySelector("span").textContent = "Select and copy"; });
+  });
+  // Clicking the command selects all of it, for copying by hand.
+  document.getElementById("cmd").addEventListener("click", function () {
+    var r = document.createRange(); r.selectNodeContents(this);
+    var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
   });
 </script>
 </body>
