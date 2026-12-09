@@ -33,13 +33,21 @@
   .copy svg { width: 15px; height: 15px; fill: currentColor; }
   .hint { color: var(--ink3); font-size: 13.5px; margin-top: 14px; }
   .hint a { color: var(--ink2); }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; padding: 30px 0 90px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; padding: 30px 0 56px; }
   .f { background: var(--card); border: 1px solid var(--edge); border-radius: 18px; padding: 24px; }
   .f .ic { width: 40px; height: 40px; border-radius: 11px; display: grid; place-items: center; background: rgba(255,255,255,.05); margin-bottom: 16px; }
   .f .ic svg { width: 21px; height: 21px; fill: var(--ink); }
   .f .ic.claude { background: var(--claude); } .f .ic.claude svg { fill: #fff; }
   .f h3 { margin: 0 0 6px; font-size: 17px; font-weight: 600; letter-spacing: -.01em; }
   .f p { margin: 0; color: var(--ink2); font-size: 15px; }
+  .notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 16px; padding: 0 0 80px; }
+  .n { background: var(--card); border: 1px solid var(--edge); border-radius: 18px; padding: 24px; }
+  .n h3 { margin: 0 0 10px; font-size: 16px; font-weight: 600; letter-spacing: -.01em; display: flex; align-items: center; gap: 9px; }
+  .n h3 svg { width: 18px; height: 18px; fill: var(--ink3); flex: none; }
+  .n p { margin: 0 0 10px; color: var(--ink2); font-size: 14.5px; }
+  .n p:last-child { margin: 0; }
+  .n b { color: var(--ink); font-weight: 600; }
+  .n a { color: var(--ink2); }
   footer { border-top: 1px solid var(--edge); padding: 26px 0 40px; color: var(--ink3); font-size: 13.5px; display: flex; gap: 18px; flex-wrap: wrap; }
   footer .sp { flex: 1; }
 </style>
@@ -65,7 +73,7 @@
     <p class="sub">A Mac app for running Claude Code in many folders at once. Each session runs on the Claude account you choose, and they all stay signed in.</p>
     <div class="cmd"><code id="cmd">curl -fsSL https://github.com/hammad-510/kelp-releases/releases/latest/download/install.sh | sh</code>
       <button class="copy" id="copy-btn"><svg><use href="#copy"/></svg><span>Copy</span></button></div>
-    <p class="hint">Paste it into Terminal. It installs Kelp in Applications and opens it; after that, Kelp keeps itself up to date.<br>For Apple silicon Macs. Or <a href="https://github.com/hammad-510/kelp-releases/releases/latest">download the .dmg</a> and choose Open Anyway in System Settings → Privacy &amp; Security.</p>
+    <p class="hint">Paste it into Terminal. Kelp installs into Applications and opens, with no security warning.<br>Apple silicon Mac, macOS 12 or later. Claude Code is installed separately.</p>
   </section>
 
   <section class="grid">
@@ -75,6 +83,19 @@
     <div class="f"><div class="ic"><svg><use href="#terminal-window"/></svg></div><h3>A terminal beside Claude</h3><p>⌘J opens a plain terminal under the conversation, for logins and anything Claude can't run for you.</p></div>
     <div class="f"><div class="ic"><svg><use href="#bell-ringing"/></svg></div><h3>Told when Claude needs you</h3><p>A notification names the session waiting for a permission or a question, even when Kelp is in the background.</p></div>
     <div class="f"><div class="ic"><svg><use href="#text-aa"/></svg></div><h3>Native, fast, yours</h3><p>A real Mac app, light on memory and idle when you are. Pick your terminal font, theme and app icon.</p></div>
+  </section>
+
+  <section class="notes">
+    <div class="n">
+      <h3><svg><use href="#arrows-clockwise"/></svg>Kelp keeps itself up to date</h3>
+      <p>It looks for a new version when it opens, and every few hours while it's running. When one is out, a small card appears in the window with <b>Later</b> and <b>Restart to update</b>. Nothing installs on its own.</p>
+      <p>To look right away, open the <b>Kelp</b> menu and choose <b>Check for Updates…</b>. Every update is signed, so Kelp only installs a build that came from us.</p>
+    </div>
+    <div class="n">
+      <h3><svg><use href="#terminal-window"/></svg>Why a command, and not a button</h3>
+      <p>Kelp isn't notarized by Apple. That costs $99 a year, and for now it goes into the app instead. The command above installs Kelp cleanly, with nothing to click past.</p>
+      <p>You can <a href="https://github.com/hammad-510/kelp-releases/releases/latest">download the .dmg</a> instead, but macOS blocks it the first time and you have to allow it under System Settings → Privacy &amp; Security.</p>
+    </div>
   </section>
 
   <footer><span>Kelp, by Autometa.</span><span class="sp"></span><a href="https://github.com/hammad-510/kelp-releases/releases">All releases</a></footer>
